@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AURA</title><meta name="theme-color" content="#f7f1ea">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#f7f1ea;--card:#fffdfa;--ink:#4a3b32;--mut:#8b7a6e;--acc:#b08968;--soft:#f3dfd9;--line:#eadfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root[data-theme=rosa]{--bg:#fbefee;--card:#fffafa;--ink:#5a3e42;--mut:#9a7e82;--acc:#c98b93;--soft:#f6dcd8;--line:#f1dcd9}
+:root[data-theme=cacau]{--bg:#efe5da;--card:#faf5ee;--ink:#3f3029;--mut:#7d6a5e;--acc:#8d6e55;--soft:#e6d3c3;--line:#decbb9}
+:root[data-theme=noite]{--bg:#2b2523;--card:#38302d;--ink:#f1e6dc;--mut:#b8a698;--acc:#d9b99b;--soft:#4a3b3b;--line:#4a403c;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#2b2523;--card:#38302d;--ink:#f1e6dc;--mut:#b8a698;--acc:#d9b99b;--soft:#4a3b3b;--line:#4a403c;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;padding-bottom:84px}
+main{max-width:560px;margin:auto;padding:16px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:.2em 0}h1{font-size:2.1rem}h2{font-size:1.7rem}h3{font-size:1.3rem;margin-top:1.1em}
+small,.m{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--soft),var(--card));border-radius:22px;padding:20px;border:1px solid var(--line)}
+.q{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;margin:.3em 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;color:var(--ink);font:inherit;cursor:pointer}.tile b{display:block;font-size:1.4rem;color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.b{background:var(--acc);color:#fff;border:0;border-radius:24px;padding:10px 18px}.b.big{padding:14px 26px;font-size:1.05rem}
+.g{background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:24px;padding:8px 14px}
+.lnk{background:none;border:0;color:var(--acc);padding:4px 0}.red{color:#b5534f;border-color:#b5534f}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.f{flex:1;min-width:0}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:4px 0}
+input[type=range]{padding:0;accent-color:var(--acc)}input[type=file]{display:none}input[type=color]{padding:2px;height:40px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;margin:3px 2px 3px 0}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:.72rem}nav button b{display:block;font-size:1.3rem}nav .on{color:var(--acc)}
+.ib{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ib>div{position:relative;background:var(--soft);border-radius:12px;overflow:hidden;min-height:70px;padding:8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem}.ib img{width:100%;display:block;border-radius:8px}
+.ib .tb{display:flex;justify-content:space-between;margin-top:4px}.ib .tb button{background:var(--card);border:0;border-radius:10px;padding:2px 8px;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0}.cal .on{background:var(--acc);color:#fff}.cal .dot{border-color:var(--acc)}
+.hd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.hd button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;padding:6px 0;font-size:.72rem}.hd .ok{background:var(--acc);color:#fff;border-color:var(--acc)}.hd .td{border:2px solid var(--acc)}
+.now{text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;min-height:3.6em;padding:14px}.tm{text-align:center;font-size:2rem;font-family:'Cormorant Garamond',Georgia,serif}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;display:none;z-index:9;max-width:90%}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0}
+</style></head><body><main id="m"></main><div id="toast"></div>
+<nav id="nav"><button data-a="go" data-id="home"><b>⌂</b>Início</button><button data-a="go" data-id="create"><b>✦</b>Criar</button><button data-a="go" data-id="studio"><b>♪</b>Estúdio</button><button data-a="go" data-id="lib"><b>▤</b>Biblioteca</button><button data-a="go" data-id="more"><b>☰</b>Mais</button></nav>
+<script>
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K='aura1',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const CATS=['autoestima','confiança','estudos','disciplina','tranquilidade','motivação','prosperidade','crescimento pessoal'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const BASE={autoestima:['Valorizo-me e respeito-me.','Sou suficiente tal como sou.','Mereço amor e coisas boas.','Falo comigo com carinho.'],
+'confiança':['Confio na minha voz e nas minhas decisões.','Entro em cada espaço com segurança.','Sou capaz de lidar com qualquer desafio.','A minha presença tem valor.'],
+estudos:['Aprendo com facilidade e retenho com clareza.','A minha mente está focada.','Cada hora de estudo aproxima-me dos meus sonhos.','Lembro-me do que preciso na altura certa.'],
+disciplina:['Cumpro o que prometo a mim.','Faço hoje o que o meu futuro vai agradecer.','A minha constância constrói o meu sucesso.','Escolho o essencial e começo agora.'],
+tranquilidade:['Respiro fundo e sinto paz.','A calma vive em mim.','Liberto o que não posso controlar.','Estou segura neste momento.'],
+'motivação':['Tenho energia para começar agora.','Cada pequeno passo conta.','Sinto inspiração e determinação.','Os meus objectivos dão sentido aos meus dias.'],
+prosperidade:['Estou aberta à abundância.','As oportunidades fluem até mim.','Mereço prosperar em todas as áreas.','Gero valor e recebo valor.'],
+'crescimento pessoal':['Evoluo todos os dias.','Aprendo com cada experiência.','Estou a tornar-me a melhor versão de mim.','Cada fase da vida ensina-me algo.']};
+const TPL=['Estou a caminho de {g}.','Cada dia aproxima-me de {g}.','Permito-me {g} com confiança.','Mereço {g} e acolho esse caminho.'];
+const GEN=['Hoje escolho acreditar em mim.','Sou grata pelo que já conquistei.','Tudo o que preciso já existe dentro de mim.','Avanço ao meu ritmo e isso basta.'];
+const DAILY=['Hoje é um bom dia para recomeçar.','Pequenos passos também te levam longe.','Mereces a vida que estás a construir.','A tua calma é a tua força.','Acredita no processo, mesmo quando é lento.','Tu és mais capaz do que imaginas.','Cuida de ti: és o teu lar.','O que plantas hoje floresce amanhã.','Respira. Tens tudo o que precisas agora.','Cada dia é uma nova página.'];
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return dk(x)})};
+const DN=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+let S={name:'',theme:'auto',acc:'',projects:[],favs:[],boards:[],journal:[],goals:[],habits:[],draft:{id:'',title:'',goal:'',cat:'autoestima',affs:[],amb:'none',voice:''}};
+let mem=false;
+try{const r=localStorage.getItem(K);if(r)S={...S,...JSON.parse(r)}}catch(e){mem=true}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível guardar (armazenamento cheio ou indisponível).')}}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',2600)}
+let view='home',sub='',fcat='todas',askDel='',afCat='todas',AF=[],bid='',jtab='thought',cm=new Date(),cday=today(),FILES=[];
+const P={playing:false,paused:false,src:'draft',amb:'none',vol:.5,vvol:.25,speak:true,mins:0,left:0,idx:0};
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const GT=['Estou a caminho de {g}.','Cada dia aproxima-me de {g}.','Mereço {g} e acolho esse caminho.','Tenho tudo o que preciso para {g}.','Escolho agir hoje para {g}.','Sou capaz de {g}.','O meu foco está em {g}.','Cada passo que dou leva-me a {g}.','Permito-me {g} com calma.','Vejo-me a {g} e sinto orgulho.','Acredito que vou {g}.','Sinto gratidão por já estar a caminho de {g}.'];
+const CT={autoestima:['Valorizo-me e mereço {g}.','Sou suficiente e capaz de {g}.'],'confiança':['Confio em mim para {g}.','Tenho segurança para {g}.'],estudos:['A minha mente está focada para {g}.','Estudo com clareza para {g}.'],disciplina:['Mantenho a constância para {g}.','Faço hoje o que é preciso para {g}.'],tranquilidade:['Com calma e paz, vou {g}.','Respiro fundo e confio no caminho para {g}.'],'motivação':['Tenho energia para {g}.','A minha determinação leva-me a {g}.'],prosperidade:['Atraio oportunidades para {g}.','A abundância apoia-me a {g}.'],'crescimento pessoal':['Evoluo todos os dias para {g}.','Aprendo com cada experiência para {g}.']};
+const gen=(cat,goal,have=[])=>{const g=goal.trim().replace(/^(eu\s+)?(quero|desejo|vou|preciso de|preciso)\s+/i,'').replace(/[.!?]+$/,'');if(!g)return[];return sh([...GT,...(CT[cat]||[])].map(t=>t.replace('{g}',g))).filter(x=>!have.includes(x)).slice(0,6)};
+const daily=()=>DAILY[Math.floor(Date.now()/864e5)%DAILY.length];
+const isFav=t=>S.favs.some(f=>f.t===t);
+const chips=(l,cur,a)=>l.map(([v,t])=>`<button class="chip ${v===cur?'on':''}" data-a="${a}" data-id="${E(v)}">${E(t)}</button>`).join('');
+const del=(key,label='Eliminar')=>askDel===key?`<button class="g red" data-a="del" data-id="${key}">Confirmar?</button>`:`<button class="g" data-a="del" data-id="${key}">${label}</button>`;
+const bar=(a,b)=>`<div class=bar><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
+const QA=[['create','✦','Criar subliminar'],['studio','♪','Estúdio de áudio'],['lib','▤','Biblioteca'],['board','❖','Vision board'],['affirm','❀','Afirmações'],['diary','✎','Diário'],['habits','✓','Hábitos'],['settings','⚙','Personalizar']];
+const tiles=l=>`<div class=grid>${l.map(([v,i,t])=>`<button class=tile data-a=go data-id=${v}><b>${i}</b>${t}</button>`).join('')}</div>`;
+const V={
+home(){const h=new Date().getHours(),g=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite',t=today(),w=wk()[0],gl=S.goals.filter(x=>x.wk===w),gd=gl.filter(x=>x.done).length,hd=S.habits.filter(x=>x.done[t]).length,d=daily();
+return`<div class=hero><small>${g}${S.name?',':''}</small><h1>${E(S.name||'bem-vinda à AURA')}</h1><p class=m>Um espaço calmo para cuidares da tua mente.</p></div>
+<div class=card><small>Frase do dia</small><p class=q>“${d}”</p><button class=lnk data-a=favd>${isFav(d)?'♥ Guardada':'♡ Guardar nos favoritos'}</button></div>
+<h3>Acesso rápido</h3>${tiles(QA)}<h3>Os teus objectivos</h3><div class=card>
+<div class=row><span class=f>Metas da semana</span><b>${gd}/${gl.length}</b></div>${bar(gd,gl.length)}
+<div class=row><span class=f>Hábitos de hoje</span><b>${hd}/${S.habits.length}</b></div>${bar(hd,S.habits.length)}
+<div class=row><span class=f>Subliminares guardados</span><b>${S.projects.length}</b></div><div class=row><span class=f>Afirmações favoritas</span><b>${S.favs.length}</b></div></div>`},
+more(){return`<h2>Mais</h2>${tiles(QA.slice(3))}`},
+create(){const d=S.draft,c=cfg(d),vs=voices(c.lang),pv=P.playing&&P.src==='draft';
+return`<h2>Criador de subliminares</h2>
+<div class=card><label>Nome do projecto</label><input data-i=title value="${E(d.title)}" placeholder="Ex.: Confiança nos exames">
+<label>O teu objectivo (começa com um verbo: “passar nos exames”)</label><input data-i=goal value="${E(d.goal)}" placeholder="Ex.: passar nos exames com tranquilidade"><label>Categoria</label><div>${chips(CATS.map(c=>[c,cap(c)]),d.cat,'dcat')}</div>
+<div class=row><button class=b data-a=gen>✦ Gerar afirmações</button><button class=g data-a=regen>↻ Recriar tudo</button></div></div>
+<h3>Afirmações (${d.affs.length})</h3><div class=card>${d.affs.map((a,i)=>`<div class=row><input class=f data-i=aff data-id=${i} value="${E(a)}"><button class=lnk data-a=delaff data-id=${i}>✕</button></div>`).join('')||'<p class=m>Ainda sem afirmações. Gera ou escreve as tuas.</p>'}
+<div class=row><input class=f id=na placeholder="Escrever nova afirmação"><button class=g data-a=addaff>Adicionar</button></div></div>
+${engCard(d,c)}${c.eng==='el'?'<div hidden>':'<div class=card>'}<label>Voz (texto para fala)</label><select data-c=dlang>${LANGS.map(([v,t])=>`<option value=${v} ${v===c.lang?'selected':''}>${t}</option>`).join('')}</select>
+${vs.length?`<select data-c=dvoice><option value="">Automática (preferência por voz feminina)</option>${vs.map(v=>`<option value="${E(v.name)}" ${v.name===d.voice?'selected':''}>${E(v.name)}${FEM.test(v.name)?' · provável feminina':''}</option>`).join('')}</select>`:'<p class=m>Sem vozes neste idioma neste dispositivo. Instala uma em Definições do Android › Texto para voz.</p>'}
+<label>Velocidade: <b id=rl>${c.rate.toFixed(2)}×</b></label><input type=range min=.6 max=1.4 step=.05 value=${c.rate} data-i=drate>
+<label>Tom da voz: <b id=pl>${c.pitch.toFixed(2)}</b></label><input type=range min=.8 max=1.5 step=.05 value=${c.pitch} data-i=dpitch>
+<label>Volume da voz</label><input type=range min=0 max=1 step=.05 value=${c.vvol} data-i=dvvol>
+<small>${'speechSynthesis' in window?vs.length+' voz(es) neste idioma. ':'Voz indisponível neste navegador. '}O navegador não indica o género das vozes: a marcação é uma estimativa pelo nome. As afirmações geradas estão em português; para outro idioma, edita o texto.</small></div>
+<div class=card><label>Música de fundo</label><select data-c=damb>${ambOpts(d.amb)}</select><label>Volume da música</label><input type=range min=0 max=1 step=.05 value=${c.vol} data-i=dvol>
+<label class=chip style="display:inline-block;margin-top:6px"><input type=file accept="audio/*" multiple data-c=upl>＋ Carregar a minha música</label></div>
+<div class=card><div class=now id=now style="min-height:2.4em;font-size:1.2rem">${pv?E(P.cur||'…'):'Prévia: voz e música tocam em simultâneo.'}</div>
+<div class=row>${pv?'<button class=b data-a=prev>■ Parar prévia</button>':'<button class=b data-a=prev>▶ Ouvir prévia</button>'}<button class=g data-a=genprev>✦ Gerar e ouvir</button><button class=g data-a=testvoice>♪ Testar voz</button></div></div>
+<div class=row><button class="b big" data-a=saveproj>Guardar áudio no projecto</button><button class=g data-a=draftstudio>Abrir no estúdio</button><button class=g data-a=newdraft>Novo</button></div>`},
+studio(){const pr=curProj(),m=Math.floor(P.left/60),s=P.left%60;
+return`<h2>Estúdio de áudio</h2><div class=card><label>Projecto</label><select data-c=psrc><option value=draft ${P.src==='draft'?'selected':''}>Rascunho actual (${S.draft.affs.length} afirmações)</option>${S.projects.map(p=>`<option value=${p.id} ${P.src===p.id?'selected':''}>${E(p.title)}</option>`).join('')}</select>
+<label>Som de fundo</label><select data-c=pamb>${ambOpts(P.amb)}</select>
+<label class="chip" style="display:inline-block;margin-top:6px"><input type=file accept="audio/*" multiple data-c=upl>＋ Carregar o meu áudio</label></div>
+<div class=card><div class=now id=now>${P.playing?E(P.cur||'…'):E(pr.affs[0]||'Adiciona afirmações no criador.')}</div><div class=tm id=tm>${P.mins?String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):'∞'}</div>
+<div class="row" style="justify-content:center;margin:10px 0">${P.playing&&!P.paused?'<button class=b data-a=pause>❚❚ Pausar</button>':`<button class=b data-a=play>▶ ${P.paused?'Retomar':'Reproduzir'}</button>`}<button class=g data-a=stop>■ Parar</button></div>
+<label>Volume do som de fundo</label><input type=range min=0 max=1 step=.05 value=${P.vol} data-i=vol><label>Volume da voz (baixo = subliminar)</label><input type=range min=0 max=1 step=.05 value=${P.vvol} data-i=vvol>
+<label class=row><input type=checkbox style="width:auto" ${P.speak?'checked':''} data-c=spk> Ler as afirmações em voz alta</label>
+<label>Temporizador</label><div>${chips([[0,'Sem'],[10,'10 min'],[20,'20 min'],[30,'30 min'],[60,'60 min']],P.mins,'tmr')}</div></div>
+${exCard()}<p class=m>Nota: os sons de chuva, mar e natureza são gerados no próprio dispositivo. A voz depende do que o teu telemóvel oferece. Áudios carregados ficam só nesta sessão.</p>`},
+lib(){const l=S.projects.filter(p=>fcat==='fav'?p.fav:fcat==='todas'||p.cat===fcat);
+return`<h2>Biblioteca</h2><div>${chips([['todas','Todas'],['fav','♥ Favoritos'],...CATS.map(c=>[c,cap(c)])],fcat,'fcat')}</div>
+${l.map(p=>`<div class=card><div class=row><b class=f>${E(p.title)}</b><button class=lnk data-a=pfav data-id=${p.id}>${p.fav?'♥':'♡'}</button></div><small>${cap(p.cat)} · ${p.affs.length} afirmações · ${p.date}</small><p class=m>${E(p.affs.slice(0,2).join(' '))}</p><div class=row><button class=b data-a=popen data-id=${p.id}>▶ Ouvir</button><button class=g data-a=pedit data-id=${p.id}>Editar</button>${del('p'+p.id)}</div></div>`).join('')||'<p class=m>Nada por aqui. Cria um projecto no criador.</p>'}
+<h3>Áudios carregados (sessão)</h3>${FILES.map((f,i)=>`<div class="card row"><span class=f>${E(f.name)}</span>${del('f'+i)}</div>`).join('')||'<p class=m>Nenhum. Carrega no estúdio.</p>'}`},
+board(){if(bid){const b=S.boards.find(x=>x.id===bid);if(!b){bid='';return V.board()}
+return`<button class=lnk data-a=bback>← Painéis</button><input data-i=btitle value="${E(b.title)}" style="font-size:1.4rem">
+<div class=row><label class=g style="display:inline-block"><input type=file accept="image/*" data-c=bimg>＋ Foto</label><input class=f id=bt placeholder="Frase ou objectivo"><button class=g data-a=btxt>Adicionar</button></div>
+<div class=ib style="margin-top:10px">${b.items.map((it,i)=>`<div>${it.img?`<img src="${it.img}" alt="">`:E(it.txt)}<div class=tb><button data-a=bmv data-id=${i} data-x=-1>◀</button><button data-a=bmv data-id=${i} data-x=1>▶</button><button data-a=bdi data-id=${i}>✕</button></div></div>`).join('')}</div>
+${b.items.length?'':'<p class=m>Painel vazio. Adiciona fotos e frases.</p>'}<div style="margin-top:14px">${del('b'+b.id,'Eliminar painel')}</div>`}
+return`<h2>Vision board</h2><div class=row><input class=f id=nb placeholder="Nome do novo painel"><button class=b data-a=newb>Criar</button></div>
+${S.boards.map(b=>`<div class="card row" data-a=ob data-id=${b.id}><b class=f>${E(b.title)}</b><small>${b.items.length} itens</small><span>›</span></div>`).join('')||'<p class=m>Ainda não tens painéis.</p>'}`},
+affirm(){const d=daily();return`<h2>Afirmações</h2><div class=card><small>Frase do dia</small><p class=q>“${d}”</p><button class=lnk data-a=favd>${isFav(d)?'♥ Guardada':'♡ Guardar'}</button></div>
+<div>${chips([['todas','Todas'],...CATS.map(c=>[c,cap(c)])],afCat,'afc')}</div><button class=b data-a=afgen style="margin:8px 0">✦ Gerar afirmações</button>
+${AF.map((a,i)=>`<div class="card row"><span class=f>${E(a.t)}</span><button class=lnk data-a=afav data-id=${i}>${isFav(a.t)?'♥':'♡'}</button><button class=lnk data-a=aftodraft data-id=${i}>＋Criador</button></div>`).join('')}
+<h3>Favoritas (${S.favs.length})</h3>${S.favs.map((f,i)=>`<div class="card row"><span class=f>${E(f.t)}<br><small>${E(f.c||'')}</small></span><button class=lnk data-a=favdel data-id=${i}>✕</button></div>`).join('')||'<p class=m>Toca no coração para guardar.</p>'}`},
+diary(){const T={thought:'Pensamentos',win:'Conquistas',goal:'Metas',cal:'Calendário'};
+let body='';if(jtab==='goal'){const w=wk()[0],g=S.goals.filter(x=>x.wk===w);body=`<div class=row><input class=f id=ng placeholder="Meta desta semana"><button class=b data-a=addg>Adicionar</button></div>${bar(g.filter(x=>x.done).length,g.length)}${g.map(x=>`<div class="card row"><input type=checkbox style="width:auto" ${x.done?'checked':''} data-c=gtog data-id=${x.id}><span class=f>${E(x.t)}</span><button class=lnk data-a=gdel data-id=${x.id}>✕</button></div>`).join('')||'<p class=m>Sem metas esta semana.</p>'}`}
+else if(jtab==='cal'){const y=cm.getFullYear(),mo=cm.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7;let c=DN.map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(off);
+for(let i=1;i<=n;i++){const k=dk(new Date(y,mo,i)),has=S.journal.some(j=>j.d===k)||S.habits.some(h=>h.done[k]);c+=`<button class="${k===cday?'on':has?'dot':''}" data-a=cd data-id=${k}>${i}</button>`}
+body=`<div class=row><button class=g data-a=cmv data-x=-1>‹</button><b class=f style="text-align:center">${cap(cm.toLocaleDateString('pt-PT',{month:'long',year:'numeric'}))}</b><button class=g data-a=cmv data-x=1>›</button></div><div class=cal style="margin:8px 0">${c}</div><small>Contorno = dia com registos ou hábitos concluídos.</small>
+<h3>${cday}</h3>${S.journal.filter(j=>j.d===cday).map(j=>`<div class=card><small>${j.k==='win'?'Conquista':'Pensamento'}</small><br>${E(j.t)}</div>`).join('')}${S.habits.filter(h=>h.done[cday]).map(h=>`<div class=card>✓ ${E(h.name)}</div>`).join('')}`}
+else body=`<textarea id=nt rows=4 placeholder="${jtab==='win'?'Qual foi a tua conquista?':'Escreve o que sentes…'}"></textarea><button class=b data-a=addj>Guardar</button>${S.journal.filter(j=>j.k===jtab).reverse().map(j=>`<div class=card><small>${j.d}</small><p style="white-space:pre-wrap;margin:4px 0">${E(j.t)}</p><button class=lnk data-a=jdel data-id=${j.id}>Eliminar</button></div>`).join('')}`;
+return`<h2>Diário pessoal</h2><div>${chips(Object.entries(T),jtab,'jt')}</div><div style="margin-top:8px">${body}</div>`},
+habits(){const w=wk(),t=today(),tot=S.habits.length*7,dn=S.habits.reduce((a,h)=>a+w.filter(d=>h.done[d]).length,0);
+return`<h2>Rotina e hábitos</h2><div class=card><div class=row><span class=f>Evolução da semana</span><b>${tot?Math.round(dn/tot*100):0}%</b></div>${bar(dn,tot)}</div>
+<div class=card><input id=nh placeholder="Novo hábito (ex.: beber água)"><div class=row><label class=f>Lembrete visual <input type=time id=nht></label><button class=b data-a=addh>Criar</button></div></div>
+${S.habits.map(h=>{const n=w.filter(d=>h.done[d]).length;return`<div class=card><div class=row><b class=f>${E(h.name)}</b>${h.time&&!h.done[t]?`<span class=chip style="background:var(--soft)">⏰ ${h.time} · pendente</span>`:h.time?`<small>⏰ ${h.time}</small>`:''}</div>${bar(n,7)}<div class=hd>${w.map((d,i)=>`<button class="${h.done[d]?'ok':''} ${d===t?'td':''}" data-a=htog data-id=${h.id} data-x=${d}>${DN[i]}</button>`).join('')}</div><div style="margin-top:8px">${del('h'+h.id,'Eliminar')}</div></div>`}).join('')||'<p class=m>Cria o teu primeiro hábito.</p>'}<p class=m>Os lembretes aparecem dentro da app; não enviam notificações no telemóvel.</p>`},
+settings(){return`<h2>Personalização</h2><div class=card><label>O teu nome</label><input data-i=name value="${E(S.name)}" placeholder="Como te chamas?"></div>
+<div class=card><label>Tema</label><div>${chips([['auto','Automático'],['bege','Bege'],['rosa','Rosa'],['cacau','Cacau'],['noite','Noite']],S.theme,'theme')}</div><label>Cor de destaque</label><div class=row>${['','#b08968','#c98b93','#8d6e55','#9a8c98','#a3b18a'].map(c=>`<button class=sw data-a=acc data-id="${c}" style="background:${c||'var(--acc)'}">${c===''?'↺':''}</button>`).join('')}</div></div>
+${elSettings()}<div class=card><b>Sobre a AURA</b><p class=m>Os dados ficam guardados só neste dispositivo${mem?' (armazenamento indisponível agora: os dados perdem-se ao fechar)':''}. O áudio não pode ser exportado como ficheiro, e não há notificações nem serviços externos. Não há prova científica de que mensagens subliminares tenham efeito garantido; usa a app como apoio à rotina e à reflexão.</p>${del('all','Apagar todos os dados')}</div>`}};
+const ambOpts=c=>[['none','Sem som'],['rain','Chuva'],['sea','Mar'],['nature','Natureza (vento e aves)'],...FILES.map((f,i)=>['f'+i,'♪ '+f.name])].map(([v,t])=>`<option value="${E(v)}" ${v===c?'selected':''}>${E(t)}</option>`).join('');
+const LANGS=[['pt-PT','Português (Portugal)'],['pt-BR','Português (Brasil)'],['en-US','English (US)'],['es-ES','Español'],['fr-FR','Français']];
+const FEM=/fem|woman|maria|joana|raquel|francisca|luciana|fernanda|catarina|helena|inês|ines|sofia|zira|samantha|luna|google/i;
+const voices=l=>{try{const v=speechSynthesis.getVoices(),p=v.filter(x=>x.lang.replace('_','-').toLowerCase().startsWith((l||'pt').slice(0,2).toLowerCase()));return p.sort((a,b)=>FEM.test(b.name)-FEM.test(a.name))}catch(e){return[]}};
+const cfg=p=>({lang:p.lang||'pt-PT',rate:p.rate||1,pitch:p.pitch||1.1,vol:p.vol??.4,vvol:p.vvol??.8,eng:p.eng||(KEY()?'el':'br'),soft:p.soft??.6,espeed:p.espeed||.9,pausa:p.pausa??0});
+const pickVoice=p=>{const v=voices(cfg(p).lang);return v.find(x=>x.name===p.voice)||v[0]};
+const loadP=p=>{const c=cfg(p);P.amb=p.amb||'none';P.vol=c.vol;P.vvol=c.vvol;P.idx=0};
+const curProj=()=>P.src==='draft'?S.draft:S.projects.find(p=>p.id===P.src)||S.draft;
+function render(){document.documentElement.dataset.theme=S.theme;S.acc?document.documentElement.style.setProperty('--acc',S.acc):document.documentElement.style.removeProperty('--acc');
+document.getElementById('m').innerHTML=V[view]();const nv={home:'home',create:'create',studio:'studio',lib:'lib'}[view]||'more';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===nv))}
+/* áudio */
+let AC,mg,amb,ael,chT,spT,tmT;
+function ctx(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.connect(AC.destination)}mg.gain.value=P.vol;return AC}
+function noise(k){const c=ctx(),n=c.sampleRate*3,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(k==='sea'){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}
+const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter(),g=c.createGain();
+if(k==='rain'){f.type='highpass';f.frequency.value=1200}else if(k==='sea'){f.type='lowpass';f.frequency.value=700}else{f.type='bandpass';f.frequency.value=900;f.Q.value=.5;g.gain.value=.4}
+s.connect(f);f.connect(g);g.connect(mg);
+if(k==='sea'){const o=c.createOscillator(),og=c.createGain();g.gain.value=1;o.frequency.value=.12;og.gain.value=.6;o.connect(og);og.connect(g.gain);o.start();s.o=o}
+if(k==='nature')chT=setInterval(()=>{const o=c.createOscillator(),e=c.createGain(),t=c.currentTime,f0=2500+Math.random()*1800;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*1.4,t+.12);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.08,t+.03);e.gain.linearRampToValueAtTime(0,t+.2);o.connect(e);e.connect(mg);o.start(t);o.stop(t+.25)},1800+Math.random()*1500);
+s.start();return s}
+function startAmb(){stopAmb();if(P.amb==='none')return;if(P.amb[0]==='f'){const f=FILES[+P.amb.slice(1)];if(f){ael=new Audio(f.url);ael.loop=true;ael.volume=P.vol;ael.play().catch(()=>toast('Não foi possível reproduzir o ficheiro.'))}else toast('A música carregada já não está disponível nesta sessão. Carrega-a de novo.')}else{try{amb=noise(P.amb)}catch(e){toast('Sons gerados indisponíveis neste navegador.')}}}
+function stopAmb(){try{amb&&(amb.stop(),amb.o&&amb.o.stop())}catch(e){}amb=null;clearInterval(chT);if(ael){ael.pause();ael=null}}
+function speakNext(){clearTimeout(spT);if(!P.playing||P.paused)return;const a=curProj().affs;if(!a.length)return;const t=a[P.idx++%a.length],n=document.getElementById('now');P.cur=t;if(n)n.textContent=t;
+if(P.speak&&P.vvol>0&&'speechSynthesis' in window){try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();ss.resume();const pj=curProj(),c=cfg(pj),u=new SpeechSynthesisUtterance(t),v=P.noVoice?null:pickVoice(pj);u.lang=v?v.lang:c.lang;u.rate=c.rate;u.pitch=c.pitch;u.volume=P.vvol;if(v)u.voice=v;let ok=false;u.onstart=()=>{ok=true};u.onend=()=>{spT=setTimeout(speakNext,1800)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;if(v&&!P.noVoice){P.noVoice=true;P.idx--;spT=setTimeout(speakNext,300);return}toast('Erro da voz: '+(e.error||'desconhecido')+'. Abre a AURA no Chrome do Android e confirma o Texto para voz nas Definições.');spT=setTimeout(speakNext,6000)};ss.speak(u);setTimeout(()=>{if(!ok&&P.playing&&!P.warned){P.warned=1;toast('O dispositivo não iniciou a voz. Se estás dentro da app Claude, abre o link no Chrome; confirma também o volume multimédia.')}},4000);return}catch(e){}}
+spT=setTimeout(speakNext,6000)}
+function tick(){clearInterval(tmT);if(!P.mins)return;tmT=setInterval(()=>{if(P.paused)return;P.left--;const e=document.getElementById('tm');if(e)e.textContent=String(Math.floor(P.left/60)).padStart(2,'0')+':'+String(P.left%60).padStart(2,'0');if(P.left<=0){A.stop();toast('Temporizador concluído.')}},1000)}
+/* ===== ElevenLabs: voz real ===== */
+const KEY=()=>{try{return localStorage.getItem('aura_elk')||''}catch(e){return''}};
+let VOICES=[];try{VOICES=JSON.parse(localStorage.getItem('aura_elv')||'[]')}catch(e){}
+let ELST='',ELC='',EXD=5,EXB=0,EXP=null,vg,vf,wet,elTok=0,SRCS=[],elT;const DEC={};
+const svv=()=>{try{localStorage.setItem('aura_elv',JSON.stringify(VOICES))}catch(e){}};
+const isEL=p=>cfg(p).eng==='el';
+const ecfg=p=>{const c=cfg(p);return{vid:p.vid||(VOICES[0]&&VOICES[0].id)||'',speed:Math.min(1.2,Math.max(.7,c.espeed)),soft:c.soft,stab:.45,gap:c.pausa}};
+const ekey=(t,c)=>c.vid+'|'+c.speed+'|'+t;
+const ir=c=>{const n=c.sampleRate*2,b=c.createBuffer(2,n,c.sampleRate);for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b};
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('aura',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const dbGet=async k=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction('a').objectStore('a').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}};
+const dbSet=async(k,v)=>{try{const d=await idb();await new Promise(r=>{const t=d.transaction('a','readwrite');t.objectStore('a').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}};
+async function tts(t,c,k){const b=await dbGet(k);if(b)return b;let r;
+try{r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+c.vid+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':KEY(),'Content-Type':'application/json'},body:JSON.stringify({text:t,model_id:'eleven_multilingual_v2',voice_settings:{stability:c.stab,similarity_boost:.75,style:0,use_speaker_boost:false,speed:c.speed}})})}catch(e){throw new Error('sem ligação ao ElevenLabs (rede ou bloqueio do navegador)')}
+if(!r.ok){let m='';try{const d=(await r.json()).detail;m=typeof d==='string'?d:(d.message||d.status||'')}catch(e){}throw new Error(r.status+(m?' '+m:''))}
+const ab=await r.arrayBuffer();await dbSet(k,ab);return ab}
+function trimB(b){const d=b.getChannelData(0),n=d.length,th=.008;let s=0,e=n-1;while(s<n&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;const pad=Math.floor(b.sampleRate*.03);s=Math.max(0,s-pad);e=Math.min(n-1,e+pad);b._a=s/b.sampleRate;b._d=Math.max(.2,(e-s)/b.sampleRate);return b}
+async function elBuf(t,c){const k=ekey(t,c);if(DEC[k])return DEC[k];const ab=await tts(t,c,k);DEC[k]=trimB(await ctx().decodeAudioData(ab.slice(0)));return DEC[k]}
+function vchain(){if(vg)return;const c=ctx();vg=c.createGain();vf=c.createBiquadFilter();vf.type='lowpass';vf.Q.value=.5;const dr=c.createGain(),cv=c.createConvolver();wet=c.createGain();cv.buffer=ir(c);vg.connect(vf);vf.connect(dr);vf.connect(cv);cv.connect(wet);dr.connect(c.destination);wet.connect(c.destination)}
+function vset(p){const s=cfg(p).soft;vf.frequency.value=12000-7000*s;wet.gain.value=.05+.25*s;vg.gain.value=P.vvol}
+async function elGate(cb){const p=curProj(),c=ecfg(p);if(!KEY())return toast('Falta a chave do ElevenLabs (Personalização).');if(!c.vid)return toast('Escolhe uma voz ElevenLabs.');
+let n=0;for(const t of p.affs)if(!DEC[ekey(t,c)]&&!(await dbGet(ekey(t,c))))n+=t.length;
+const sig=n+'|'+p.affs.join('/')+c.vid+c.speed;if(n>0&&ELC!==sig){ELC=sig;return toast('Vai gastar cerca de '+n+' créditos do ElevenLabs. Carrega outra vez para confirmar.')}cb()}
+async function elStart(){const tok=++elTok,pj=curProj(),c=ecfg(pj),a=pj.affs;vchain();vset(pj);
+for(let j=0;j<a.length;j++){if(tok!==elTok)return;const n=document.getElementById('now');if(n)n.textContent='A gerar voz… '+(j+1)+'/'+a.length;try{await elBuf(a[j],c)}catch(e){toast('Erro da voz: '+e.message);if(tok===elTok)A.stop();return}}
+ELC='';const gap=c.gap,c0=AC.currentTime+.3,dur=(P.mins?P.mins*60:90*60)+10,plan=[];let at=c0,i=0;
+while(at-c0<dur){const t=a[i++%a.length],b=DEC[ekey(t,c)],s=AC.createBufferSource();s.buffer=b;s.connect(vg);const o=b._a||0,l=b._d||b.duration;s.start(at,o,l);SRCS.push(s);plan.push([at,t]);at+=l+gap}
+const show=()=>{if(tok!==elTok||!P.playing)return;const now=AC.currentTime;let cur=null;for(const[q,t]of plan){if(q<=now)cur=t;else break}if(cur&&cur!==P.cur){P.cur=cur;const n=document.getElementById('now');if(n)n.textContent=cur}elT=setTimeout(show,400)};show()}
+function noiseOff(k,oc,dest){const n=oc.sampleRate*3,b=oc.createBuffer(1,n,oc.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(k==='sea'){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}
+const s=oc.createBufferSource();s.buffer=b;s.loop=true;const f=oc.createBiquadFilter(),g=oc.createGain();
+if(k==='rain'){f.type='highpass';f.frequency.value=1200}else if(k==='sea'){f.type='lowpass';f.frequency.value=700;g.gain.value=1}else{f.type='bandpass';f.frequency.value=900;f.Q.value=.5;g.gain.value=.4}
+s.connect(f);f.connect(g);g.connect(dest);if(k==='sea'){const o=oc.createOscillator(),og=oc.createGain();o.frequency.value=.12;og.gain.value=.6;o.connect(og);og.connect(g.gain);o.start()}s.start()}
+function wav(buf){const d=buf.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}return new Blob([v],{type:'audio/wav'})}
+async function elExport(mins){const pj=curProj(),c=ecfg(pj),bufs=[];
+for(const t of pj.affs){const k=ekey(t,c);if(!DEC[k]&&!(await dbGet(k)))throw new Error('ouve primeiro o projecto para gerar a voz');bufs.push(await elBuf(t,c))}
+const sr=22050,oc=new OfflineAudioContext(1,Math.floor(mins*60*sr),sr),vgn=oc.createGain(),f=oc.createBiquadFilter(),wt=oc.createGain(),cv=oc.createConvolver(),dr=oc.createGain(),mo=oc.createGain();
+vgn.gain.value=P.vvol;f.type='lowpass';f.frequency.value=Math.min(10000,12000-7000*c.soft);f.Q.value=.5;wt.gain.value=.05+.25*c.soft;cv.buffer=ir(oc);
+vgn.connect(f);f.connect(dr);f.connect(cv);cv.connect(wt);dr.connect(oc.destination);wt.connect(oc.destination);mo.gain.value=P.vol;mo.connect(oc.destination);
+if(P.amb==='rain'||P.amb==='sea'||P.amb==='nature')noiseOff(P.amb,oc,mo);
+else if(P.amb[0]==='f'&&FILES[+P.amb.slice(1)]){const ab=await(await fetch(FILES[+P.amb.slice(1)].url)).arrayBuffer(),s=oc.createBufferSource();s.buffer=await oc.decodeAudioData(ab);s.loop=true;s.connect(mo);s.start()}
+const gap=c.gap;let t=1;for(let i=0;t<mins*60-4;i++){const b=bufs[i%bufs.length],s=oc.createBufferSource();s.buffer=b;s.connect(vgn);const o=b._a||0,l=b._d||b.duration;s.start(t,o,l);t+=l+gap}
+return URL.createObjectURL(wav(await oc.startRendering()))}
+/* interface */
+function engCard(d,c){return`<div class=card><label>Motor de voz</label><div>${chips([['el','ElevenLabs (voz real)'],['br','Voz do navegador']],c.eng,'deng')}</div>${c.eng==='el'?elUI(d):''}</div>`}
+function elUI(d){const e=ecfg(d);if(!KEY())return'<p class=m>Falta a chave. Vai a Personalização › Voz ElevenLabs.</p>';if(!VOICES.length)return'<p class=m>Sem vozes. Em Personalização, carrega as vozes ou adiciona o ID da tua voz.</p>';
+const n=d.affs.reduce((a,t)=>a+t.length,0);
+return`<label>Voz</label><select data-c=dvid>${VOICES.map(v=>`<option value="${E(v.id)}" ${v.id===e.vid?'selected':''}>${E(v.name)}</option>`).join('')}</select>
+<label>Velocidade da voz: <b id=esl>${e.speed.toFixed(2)}×</b> <small>(mudar gera de novo)</small></label><input type=range min=.7 max=1.1 step=.05 value=${e.speed} data-i=despeed>
+<label>Suavidade (tom mais quente e eco leve)</label><input type=range min=0 max=1 step=.05 value=${e.soft} data-i=dsoft>
+<label>Pausa entre frases: <b id=psl>${e.gap.toFixed(1)} s</b></label><input type=range min=0 max=8 step=.5 value=${e.gap} data-i=dpausa>
+<small>${d.affs.length} frases, ${n} caracteres. Cada frase nova gasta créditos uma só vez; depois o áudio fica guardado e ouvir de novo é grátis.</small>`}
+function exCard(){const pj=curProj();if(!isEL(pj))return'';return`<div class=card><b>Guardar áudio no telemóvel</b><p class=m>Cria um ficheiro com a voz e o som de fundo misturados (WAV, mono). Usa os volumes e o som de fundo escolhidos acima.</p><div>${chips([[3,'3 min'],[5,'5 min'],[10,'10 min']],EXD,'exd')}</div><button class=b data-a=exp style="margin-top:8px">${EXB?'A criar…':'Criar ficheiro'}</button>${EXP?`<audio controls src="${EXP.url}" style="width:100%;margin-top:10px"></audio><a class=b href="${EXP.url}" download="${E(EXP.name)}" style="display:inline-block;margin-top:8px;text-decoration:none">⬇ Guardar no telemóvel</a>`:''}</div>`}
+function elSettings(){const k=KEY();return`<div class=card><b>Voz ElevenLabs</b><p class=m>A chave fica só neste telemóvel (nunca no código nem nas cópias de segurança).</p>
+${k?`<p>Chave guardada: ••••${E(k.slice(-4))} <button class=lnk data-a=delkey>Apagar</button></p>`:''}
+<input type=password id=elk placeholder="Cola aqui a chave do ElevenLabs" autocomplete=off><div class=row><button class=b data-a=savekey>Guardar chave</button><button class=g data-a=loadv>Carregar vozes / testar</button></div>
+<p class=m>${E(ELST)}</p><b>${VOICES.length} voz(es)</b>${VOICES.map(v=>`<div class=row><span class=f>${E(v.name)} <small>${E(v.cat||'')}</small></span>${v.man?`<button class=lnk data-a=rmv data-id="${E(v.id)}">✕</button>`:''}</div>`).join('')}
+<p class=m>Se a lista não carregar (chave só com “Texto para fala”), junta a voz à mão:</p><input id=vn placeholder="Nome (ex.: Jane)"><input id=vi placeholder="ID da voz" autocomplete=off><button class=g data-a=addv>Adicionar voz</button></div>
+<div class=card><b>Cópia de segurança</b><p class=m>Exporta os teus dados (projectos, diário, hábitos, painéis) ou importa uma cópia.</p><div class=row><button class=g data-a=bk>Exportar</button><label class=g style="display:inline-block"><input type=file accept=".json,application/json" data-c=imp>Importar</label></div></div>`}
+
+/* acções */
+const set=(a,o)=>{askDel='';save()};
+const stopAll=()=>{elTok++;clearTimeout(elT);SRCS.forEach(s=>{try{s.stop()}catch(e){}});SRCS=[];P.playing=false;P.paused=false;clearTimeout(spT);clearInterval(tmT);stopAmb();try{speechSynthesis.cancel()}catch(e){}};
+const rf=f=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(f)});
+async function shrink(f){const u=await rf(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u});const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
+const D=()=>S.draft,B=()=>S.boards.find(x=>x.id===bid);
+const A={go(id){view=id;sub='';askDel='';render();scrollTo(0,0)},
+favd(){const t=daily();S.favs=isFav(t)?S.favs.filter(f=>f.t!==t):[...S.favs,{t,c:'frase do dia'}];save();render()},
+dcat(id){D().cat=id;save();render()},
+gen(){const d=D();if(!d.goal.trim())return toast('Escreve primeiro o teu objectivo.');d.affs.push(...gen(d.cat,d.goal,d.affs));save();render()},regen(){const d=D();if(!d.goal.trim())return toast('Escreve primeiro o teu objectivo.');d.affs=gen(d.cat,d.goal);save();render()},
+testvoice(){if(cfg(D()).eng==='el')return A.prev();if(!('speechSynthesis' in window))return toast('Este navegador não suporta voz (SpeechSynthesis).');const ss=speechSynthesis,c=cfg(D()),v=pickVoice(D()),u=new SpeechSynthesisUtterance('Olá, esta é a voz da AURA.');u.lang=v?v.lang:c.lang;if(v)u.voice=v;u.rate=c.rate;u.pitch=c.pitch;u.volume=Math.max(c.vvol,.5);let ok=false;u.onstart=()=>{ok=true;toast('A voz está a falar.')};u.onerror=e=>toast('Erro da voz: '+e.error);if(ss.speaking)ss.cancel();ss.resume();ss.speak(u);setTimeout(()=>{if(!ok)toast('Nada foi falado. Abre a AURA no Chrome (fora da app Claude) e verifica o Texto para voz nas Definições do Android.')},3500)},
+addaff(){const i=document.getElementById('na'),v=i.value.trim();if(!v)return;D().affs.push(v);save();render()},
+delaff(id){D().affs.splice(+id,1);save();render()},
+saveproj(){const d=D();if(!d.affs.length)return toast('Adiciona pelo menos uma afirmação.');const p={...JSON.parse(JSON.stringify(d)),eng:cfg(d).eng,vid:ecfg(d).vid,id:d.id||uid(),title:d.title.trim()||'Sem título',date:today(),fav:(S.projects.find(x=>x.id===d.id)||{}).fav||false};const i=S.projects.findIndex(x=>x.id===p.id);i<0?S.projects.push(p):S.projects[i]=p;d.id=p.id;save();toast('Projecto guardado na biblioteca.');render()},
+draftstudio(){P.src='draft';loadP(D());A.go('studio')},
+newdraft(){S.draft={id:'',title:'',goal:'',cat:'autoestima',affs:[],amb:'none',voice:''};save();render()},
+play(){if(!curProj().affs.length)return toast('Sem afirmações neste projecto.');if(P.paused){P.paused=false;ctx().resume();ael&&ael.play();isEL(curProj())||speakNext();render();return}if(isEL(curProj())&&!P.gated){elGate(()=>{P.gated=1;A.play();P.gated=0});return}
+stopAll();P.playing=true;P.idx=0;P.warned=0;P.noVoice=false;P.left=P.mins*60;ctx().resume&&ctx().resume();startAmb();isEL(curProj())?elStart():speakNext();tick();render()},
+pause(){P.paused=true;try{AC&&AC.suspend()}catch(e){}ael&&ael.pause();try{speechSynthesis.cancel()}catch(e){}clearTimeout(spT);render()},
+stop(){stopAll();P.left=P.mins*60;render()},
+tmr(id){P.mins=+id;P.left=P.mins*60;if(P.playing)tick();render()},
+fcat(id){fcat=id;render()},pfav(id){const p=S.projects.find(x=>x.id===id);p.fav=!p.fav;save();render()},
+popen(id){P.src=id;loadP(curProj());A.go('studio');A.play()},pedit(id){S.draft=JSON.parse(JSON.stringify(S.projects.find(x=>x.id===id)));save();A.go('create')},
+del(k){if(askDel!==k){askDel=k;return render()}askDel='';const t=k[0],id=k.slice(1);
+if(t==='p')S.projects=S.projects.filter(x=>x.id!==id);else if(t==='f'){FILES.splice(+id,1)}else if(t==='b'){S.boards=S.boards.filter(x=>x.id!==id);bid=''}else if(t==='h')S.habits=S.habits.filter(x=>x.id!==id);else if(k==='all'){stopAll();localStorage.removeItem(K);S={name:'',theme:'auto',acc:'',projects:[],favs:[],boards:[],journal:[],goals:[],habits:[],draft:{id:'',title:'',goal:'',cat:'autoestima',affs:[],amb:'none',voice:''}}}
+save();render()},
+newb(){const i=document.getElementById('nb'),v=i.value.trim();if(!v)return;const b={id:uid(),title:v,items:[]};S.boards.push(b);bid=b.id;save();render()},
+ob(id){bid=id;render()},bback(){bid='';render()},
+btxt(){const i=document.getElementById('bt'),v=i.value.trim();if(!v)return;B().items.push({txt:v});save();render()},
+bdi(id){B().items.splice(+id,1);save();render()},
+bmv(id,x){const a=B().items,i=+id,j=i+ +x;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render()},
+afc(id){afCat=id;render()},
+afgen(){const c=afCat==='todas'?CATS[Math.floor(Math.random()*8)]:afCat;AF=sh([...BASE[c],...GEN]).slice(0,5).map(t=>({t,c}));render()},
+afav(i){const a=AF[+i];S.favs=isFav(a.t)?S.favs.filter(f=>f.t!==a.t):[...S.favs,a];save();render()},
+aftodraft(i){D().affs.push(AF[+i].t);save();toast('Adicionada ao criador.')},
+favdel(i){S.favs.splice(+i,1);save();render()},
+jt(id){jtab=id;render()},
+addj(){const i=document.getElementById('nt'),v=i.value.trim();if(!v)return;S.journal.push({id:uid(),k:jtab,t:v,d:today()});save();render()},
+jdel(id){S.journal=S.journal.filter(j=>j.id!==id);save();render()},
+addg(){const i=document.getElementById('ng'),v=i.value.trim();if(!v)return;S.goals.push({id:uid(),t:v,wk:wk()[0],done:false});save();render()},
+gdel(id){S.goals=S.goals.filter(g=>g.id!==id);save();render()},
+cmv(id,x){cm=new Date(cm.getFullYear(),cm.getMonth()+ +x,1);render()},cd(id){cday=id;render()},
+addh(){const i=document.getElementById('nh'),v=i.value.trim();if(!v)return;S.habits.push({id:uid(),name:v,time:document.getElementById('nht').value,done:{}});save();render()},
+htog(id,x){const h=S.habits.find(h=>h.id===id);h.done[x]?delete h.done[x]:h.done[x]=1;save();render()},
+theme(id){S.theme=id;save();render()},acc(id){S.acc=id;save();render()},
+prev(){if(P.playing&&P.src==='draft'){A.stop();return}const d=D();if(!d.affs.length){if(!d.goal.trim())return toast('Escreve um objectivo ou adiciona afirmações.');d.affs=gen(d.cat,d.goal)}P.src='draft';loadP(d);save();A.play()},
+genprev(){const d=D();if(!d.goal.trim()&&!d.affs.length)return toast('Escreve primeiro o teu objectivo.');d.affs.push(...gen(d.cat,d.goal,d.affs));save();P.src='draft';loadP(d);A.play()}};
+const I={title:v=>{D().title=v;save()},goal:v=>{D().goal=v;save()},aff:(v,i)=>{D().affs[+i]=v;save()},btitle:v=>{B().title=v;save()},name:v=>{S.name=v;save()},
+vol:v=>{P.vol=+v;if(mg)mg.gain.value=P.vol;if(ael)ael.volume=P.vol},vvol:v=>{P.vvol=+v;if(vg)vg.gain.value=+v},
+drate:v=>{D().rate=+v;save();document.getElementById('rl').textContent=(+v).toFixed(2)+'×'},dpitch:v=>{D().pitch=+v;save();document.getElementById('pl').textContent=(+v).toFixed(2)},
+dvvol:v=>{D().vvol=+v;if(P.src==='draft'){P.vvol=+v;if(vg)vg.gain.value=+v}save()},dvol:v=>{D().vol=+v;if(P.src==='draft'){P.vol=+v;if(mg)mg.gain.value=+v;if(ael)ael.volume=+v}save()}};
+const C={damb:v=>{D().amb=v;P.amb=v;save();if(P.playing&&!P.paused)startAmb()},dlang:v=>{D().lang=v;D().voice='';save();render()},dvoice:v=>{D().voice=v;save()},psrc:v=>{P.src=v;loadP(curProj());render()},
+pamb:v=>{P.amb=v;if(P.playing&&!P.paused)startAmb()},spk:(v,i,t)=>{P.speak=t.checked},
+gtog:(v,id,t)=>{S.goals.find(g=>g.id===id).done=t.checked;save();render()},
+upl:(v,i,t)=>{[...t.files].forEach(f=>FILES.push({name:f.name,url:URL.createObjectURL(f)}));toast('Áudio carregado (só nesta sessão).');render()},
+bimg:async(v,i,t)=>{const f=t.files[0];if(!f)return;try{B().items.push({img:await shrink(f)});save();render()}catch(e){toast('Não foi possível usar esta imagem.')}}};
+Object.assign(A,{
+deng(id){D().eng=id;save();render()},
+savekey(){const v=document.getElementById('elk').value.trim();if(!v)return toast('Cola primeiro a chave.');try{localStorage.setItem('aura_elk',v)}catch(e){return toast('Não foi possível guardar a chave neste navegador.')}ELST='Chave guardada. Carrega em "Carregar vozes / testar".';render()},
+delkey(){try{localStorage.removeItem('aura_elk')}catch(e){}ELST='';render()},
+addv(){const n=document.getElementById('vn').value.trim(),i=document.getElementById('vi').value.trim();if(!n||!i)return toast('Preenche o nome e o ID.');VOICES=VOICES.filter(v=>v.id!==i);VOICES.unshift({id:i,name:n,cat:'manual',man:true});svv();render()},
+rmv(id){VOICES=VOICES.filter(v=>v.id!==id);svv();render()},
+async loadv(){if(!KEY())return toast('Guarda primeiro a chave.');ELST='A ligar…';render();
+for(const u of['/v2/voices?page_size=100','/v1/voices']){try{const r=await fetch('https://api.elevenlabs.io'+u,{headers:{'xi-api-key':KEY()}});
+if(r.ok){const j=await r.json(),man=VOICES.filter(v=>v.man),api=(j.voices||[]).map(v=>({id:v.voice_id,name:v.name,cat:v.category||''}));VOICES=[...man,...api.filter(a=>!man.some(m=>m.id===a.id))].sort((a,b)=>(a.cat==='premade')-(b.cat==='premade'));svv();ELST='Ligação OK: '+api.length+' voz(es) encontrada(s).';break}
+let m='';try{const d=(await r.json()).detail;m=typeof d==='string'?d:(d.message||'')}catch(e){}ELST='Erro '+r.status+(m?': '+m:'')}catch(e){ELST='Sem ligação ao ElevenLabs (rede ou bloqueio do navegador).';break}}
+try{const r=await fetch('https://api.elevenlabs.io/v1/user/subscription',{headers:{'xi-api-key':KEY()}});if(r.ok){const j=await r.json();ELST+=' Créditos usados: '+j.character_count+'/'+j.character_limit+'.'}}catch(e){}
+render()},
+exd(id){EXD=+id;render()},
+async exp(){if(EXB)return;EXB=1;render();try{const url=await elExport(EXD);if(EXP)URL.revokeObjectURL(EXP.url);EXP={url,name:'AURA-'+(curProj().title||'audio').replace(/[^\w-]+/g,'_')+'.wav'}}catch(e){toast('Erro ao criar o ficheiro: '+e.message)}EXB=0;render()},
+bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='aura-copia-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Cópia exportada.')}});
+Object.assign(I,{despeed(v){D().espeed=+v;save();const e=document.getElementById('esl');if(e)e.textContent=(+v).toFixed(2)+'×'},dsoft(v){D().soft=+v;save();if(vg&&P.src==='draft')vset(D())},dpausa(v){D().pausa=+v;save();const e=document.getElementById('psl');if(e)e.textContent=(+v).toFixed(1)+' s'}});
+Object.assign(C,{dvid(v){D().vid=v;save()},imp(v,i,t){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||!Array.isArray(o.projects))throw 0;S={...S,...o};save();render();toast('Cópia importada.')}catch(e){toast('Ficheiro de cópia inválido.')}};r.readAsText(f)}});
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.tagName==='LABEL')return;const a=t.dataset.a;if(a!=='del'&&askDel)askDel='';A[a]&&A[a](t.dataset.id,t.dataset.x,t)});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.i;if(k&&I[k])I[k](t.value,t.dataset.id,t)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.c;if(k&&C[k])C[k](t.value,t.dataset.id,t)});
+try{speechSynthesis.addEventListener('voiceschanged',()=>{if((view==='create'||view==='studio')&&!document.activeElement.matches('input,textarea'))render()})}catch(e){}
+render();
+</script></body></html>
