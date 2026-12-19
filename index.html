@@ -145,7 +145,7 @@ const ambOpts=c=>[['none','Sem som'],['rain','Chuva'],['sea','Mar'],['nature','N
 const LANGS=[['pt-PT','Português (Portugal)'],['pt-BR','Português (Brasil)'],['en-US','English (US)'],['es-ES','Español'],['fr-FR','Français']];
 const FEM=/fem|woman|maria|joana|raquel|francisca|luciana|fernanda|catarina|helena|inês|ines|sofia|zira|samantha|luna|google/i;
 const voices=l=>{try{const v=speechSynthesis.getVoices(),p=v.filter(x=>x.lang.replace('_','-').toLowerCase().startsWith((l||'pt').slice(0,2).toLowerCase()));return p.sort((a,b)=>FEM.test(b.name)-FEM.test(a.name))}catch(e){return[]}};
-const cfg=p=>({lang:p.lang||'pt-PT',rate:p.rate||1,pitch:p.pitch||1.1,vol:p.vol??.4,vvol:p.vvol??.8,eng:p.eng||(KEY()?'el':'br'),soft:p.soft??.6,espeed:p.espeed||.9});
+const cfg=p=>({lang:p.lang||'pt-PT',rate:p.rate||1,pitch:p.pitch||1.1,vol:p.vol??.4,vvol:p.vvol??.8,eng:p.eng||(KEY()?'el':'br'),soft:p.soft??.6,espeed:p.espeed||.9,pausa:p.pausa??0});
 const pickVoice=p=>{const v=voices(cfg(p).lang);return v.find(x=>x.name===p.voice)||v[0]};
 const loadP=p=>{const c=cfg(p);P.amb=p.amb||'none';P.vol=c.vol;P.vvol=c.vvol;P.idx=0};
 const curProj=()=>P.src==='draft'?S.draft:S.projects.find(p=>p.id===P.src)||S.draft;
@@ -170,10 +170,10 @@ function tick(){clearInterval(tmT);if(!P.mins)return;tmT=setInterval(()=>{if(P.p
 /* ===== ElevenLabs: voz real ===== */
 const KEY=()=>{try{return localStorage.getItem('aura_elk')||''}catch(e){return''}};
 let VOICES=[];try{VOICES=JSON.parse(localStorage.getItem('aura_elv')||'[]')}catch(e){}
-let ELST='',ELC='',EXD=5,EXB=0,EXP=null,vg,vf,wet,elTok=0,elSrc,elT;const DEC={};
+let ELST='',ELC='',EXD=5,EXB=0,EXP=null,vg,vf,wet,elTok=0,SRCS=[],elT;const DEC={};
 const svv=()=>{try{localStorage.setItem('aura_elv',JSON.stringify(VOICES))}catch(e){}};
 const isEL=p=>cfg(p).eng==='el';
-const ecfg=p=>{const c=cfg(p);return{vid:p.vid||(VOICES[0]&&VOICES[0].id)||'',speed:Math.min(1.2,Math.max(.7,c.espeed)),soft:c.soft,stab:.45}};
+const ecfg=p=>{const c=cfg(p);return{vid:p.vid||(VOICES[0]&&VOICES[0].id)||'',speed:Math.min(1.2,Math.max(.7,c.espeed)),soft:c.soft,stab:.45,gap:c.pausa}};
 const ekey=(t,c)=>c.vid+'|'+c.speed+'|'+t;
 const ir=c=>{const n=c.sampleRate*2,b=c.createBuffer(2,n,c.sampleRate);for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b};
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('aura',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -183,7 +183,8 @@ async function tts(t,c,k){const b=await dbGet(k);if(b)return b;let r;
 try{r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+c.vid+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':KEY(),'Content-Type':'application/json'},body:JSON.stringify({text:t,model_id:'eleven_multilingual_v2',voice_settings:{stability:c.stab,similarity_boost:.75,style:0,use_speaker_boost:false,speed:c.speed}})})}catch(e){throw new Error('sem ligação ao ElevenLabs (rede ou bloqueio do navegador)')}
 if(!r.ok){let m='';try{const d=(await r.json()).detail;m=typeof d==='string'?d:(d.message||d.status||'')}catch(e){}throw new Error(r.status+(m?' '+m:''))}
 const ab=await r.arrayBuffer();await dbSet(k,ab);return ab}
-async function elBuf(t,c){const k=ekey(t,c);if(DEC[k])return DEC[k];const ab=await tts(t,c,k);DEC[k]=await ctx().decodeAudioData(ab.slice(0));return DEC[k]}
+function trimB(b){const d=b.getChannelData(0),n=d.length,th=.008;let s=0,e=n-1;while(s<n&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;const pad=Math.floor(b.sampleRate*.03);s=Math.max(0,s-pad);e=Math.min(n-1,e+pad);b._a=s/b.sampleRate;b._d=Math.max(.2,(e-s)/b.sampleRate);return b}
+async function elBuf(t,c){const k=ekey(t,c);if(DEC[k])return DEC[k];const ab=await tts(t,c,k);DEC[k]=trimB(await ctx().decodeAudioData(ab.slice(0)));return DEC[k]}
 function vchain(){if(vg)return;const c=ctx();vg=c.createGain();vf=c.createBiquadFilter();vf.type='lowpass';vf.Q.value=.5;const dr=c.createGain(),cv=c.createConvolver();wet=c.createGain();cv.buffer=ir(c);vg.connect(vf);vf.connect(dr);vf.connect(cv);cv.connect(wet);dr.connect(c.destination);wet.connect(c.destination)}
 function vset(p){const s=cfg(p).soft;vf.frequency.value=12000-7000*s;wet.gain.value=.05+.25*s;vg.gain.value=P.vvol}
 async function elGate(cb){const p=curProj(),c=ecfg(p);if(!KEY())return toast('Falta a chave do ElevenLabs (Personalização).');if(!c.vid)return toast('Escolhe uma voz ElevenLabs.');
@@ -191,9 +192,9 @@ let n=0;for(const t of p.affs)if(!DEC[ekey(t,c)]&&!(await dbGet(ekey(t,c))))n+=t
 const sig=n+'|'+p.affs.join('/')+c.vid+c.speed;if(n>0&&ELC!==sig){ELC=sig;return toast('Vai gastar cerca de '+n+' créditos do ElevenLabs. Carrega outra vez para confirmar.')}cb()}
 async function elStart(){const tok=++elTok,pj=curProj(),c=ecfg(pj),a=pj.affs;vchain();vset(pj);
 for(let j=0;j<a.length;j++){if(tok!==elTok)return;const n=document.getElementById('now');if(n)n.textContent='A gerar voz… '+(j+1)+'/'+a.length;try{await elBuf(a[j],c)}catch(e){toast('Erro da voz: '+e.message);if(tok===elTok)A.stop();return}}
-ELC='';let i=0;const gap=(3+3*c.soft)*1000;
-const loop=()=>{if(tok!==elTok||!P.playing)return;if(P.paused){elT=setTimeout(loop,500);return}const t=a[i++%a.length],n=document.getElementById('now');P.cur=t;if(n)n.textContent=t;const s=AC.createBufferSource();s.buffer=DEC[ekey(t,c)];s.connect(vg);elSrc=s;s.onended=()=>{if(tok===elTok)elT=setTimeout(loop,gap)};s.start()};
-loop()}
+ELC='';const gap=c.gap,c0=AC.currentTime+.3,dur=(P.mins?P.mins*60:90*60)+10,plan=[];let at=c0,i=0;
+while(at-c0<dur){const t=a[i++%a.length],b=DEC[ekey(t,c)],s=AC.createBufferSource();s.buffer=b;s.connect(vg);const o=b._a||0,l=b._d||b.duration;s.start(at,o,l);SRCS.push(s);plan.push([at,t]);at+=l+gap}
+const show=()=>{if(tok!==elTok||!P.playing)return;const now=AC.currentTime;let cur=null;for(const[q,t]of plan){if(q<=now)cur=t;else break}if(cur&&cur!==P.cur){P.cur=cur;const n=document.getElementById('now');if(n)n.textContent=cur}elT=setTimeout(show,400)};show()}
 function noiseOff(k,oc,dest){const n=oc.sampleRate*3,b=oc.createBuffer(1,n,oc.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(k==='sea'){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}
 const s=oc.createBufferSource();s.buffer=b;s.loop=true;const f=oc.createBiquadFilter(),g=oc.createGain();
 if(k==='rain'){f.type='highpass';f.frequency.value=1200}else if(k==='sea'){f.type='lowpass';f.frequency.value=700;g.gain.value=1}else{f.type='bandpass';f.frequency.value=900;f.Q.value=.5;g.gain.value=.4}
@@ -208,7 +209,7 @@ vgn.gain.value=P.vvol;f.type='lowpass';f.frequency.value=Math.min(10000,12000-70
 vgn.connect(f);f.connect(dr);f.connect(cv);cv.connect(wt);dr.connect(oc.destination);wt.connect(oc.destination);mo.gain.value=P.vol;mo.connect(oc.destination);
 if(P.amb==='rain'||P.amb==='sea'||P.amb==='nature')noiseOff(P.amb,oc,mo);
 else if(P.amb[0]==='f'&&FILES[+P.amb.slice(1)]){const ab=await(await fetch(FILES[+P.amb.slice(1)].url)).arrayBuffer(),s=oc.createBufferSource();s.buffer=await oc.decodeAudioData(ab);s.loop=true;s.connect(mo);s.start()}
-const gap=3+3*c.soft;let t=1;for(let i=0;t<mins*60-4;i++){const b=bufs[i%bufs.length],s=oc.createBufferSource();s.buffer=b;s.connect(vgn);s.start(t);t+=b.duration+gap}
+const gap=c.gap;let t=1;for(let i=0;t<mins*60-4;i++){const b=bufs[i%bufs.length],s=oc.createBufferSource();s.buffer=b;s.connect(vgn);const o=b._a||0,l=b._d||b.duration;s.start(t,o,l);t+=l+gap}
 return URL.createObjectURL(wav(await oc.startRendering()))}
 /* interface */
 function engCard(d,c){return`<div class=card><label>Motor de voz</label><div>${chips([['el','ElevenLabs (voz real)'],['br','Voz do navegador']],c.eng,'deng')}</div>${c.eng==='el'?elUI(d):''}</div>`}
@@ -216,7 +217,8 @@ function elUI(d){const e=ecfg(d);if(!KEY())return'<p class=m>Falta a chave. Vai 
 const n=d.affs.reduce((a,t)=>a+t.length,0);
 return`<label>Voz</label><select data-c=dvid>${VOICES.map(v=>`<option value="${E(v.id)}" ${v.id===e.vid?'selected':''}>${E(v.name)}</option>`).join('')}</select>
 <label>Velocidade da voz: <b id=esl>${e.speed.toFixed(2)}×</b> <small>(mudar gera de novo)</small></label><input type=range min=.7 max=1.1 step=.05 value=${e.speed} data-i=despeed>
-<label>Suavidade (tom mais quente, eco leve, pausas longas)</label><input type=range min=0 max=1 step=.05 value=${e.soft} data-i=dsoft>
+<label>Suavidade (tom mais quente e eco leve)</label><input type=range min=0 max=1 step=.05 value=${e.soft} data-i=dsoft>
+<label>Pausa entre frases: <b id=psl>${e.gap.toFixed(1)} s</b></label><input type=range min=0 max=8 step=.5 value=${e.gap} data-i=dpausa>
 <small>${d.affs.length} frases, ${n} caracteres. Cada frase nova gasta créditos uma só vez; depois o áudio fica guardado e ouvir de novo é grátis.</small>`}
 function exCard(){const pj=curProj();if(!isEL(pj))return'';return`<div class=card><b>Guardar áudio no telemóvel</b><p class=m>Cria um ficheiro com a voz e o som de fundo misturados (WAV, mono). Usa os volumes e o som de fundo escolhidos acima.</p><div>${chips([[3,'3 min'],[5,'5 min'],[10,'10 min']],EXD,'exd')}</div><button class=b data-a=exp style="margin-top:8px">${EXB?'A criar…':'Criar ficheiro'}</button>${EXP?`<audio controls src="${EXP.url}" style="width:100%;margin-top:10px"></audio><a class=b href="${EXP.url}" download="${E(EXP.name)}" style="display:inline-block;margin-top:8px;text-decoration:none">⬇ Guardar no telemóvel</a>`:''}</div>`}
 function elSettings(){const k=KEY();return`<div class=card><b>Voz ElevenLabs</b><p class=m>A chave fica só neste telemóvel (nunca no código nem nas cópias de segurança).</p>
@@ -228,7 +230,7 @@ ${k?`<p>Chave guardada: ••••${E(k.slice(-4))} <button class=lnk data-a=d
 
 /* acções */
 const set=(a,o)=>{askDel='';save()};
-const stopAll=()=>{elTok++;clearTimeout(elT);try{elSrc&&elSrc.stop()}catch(e){}P.playing=false;P.paused=false;clearTimeout(spT);clearInterval(tmT);stopAmb();try{speechSynthesis.cancel()}catch(e){}};
+const stopAll=()=>{elTok++;clearTimeout(elT);SRCS.forEach(s=>{try{s.stop()}catch(e){}});SRCS=[];P.playing=false;P.paused=false;clearTimeout(spT);clearInterval(tmT);stopAmb();try{speechSynthesis.cancel()}catch(e){}};
 const rf=f=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(f)});
 async function shrink(f){const u=await rf(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u});const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
 const D=()=>S.draft,B=()=>S.boards.find(x=>x.id===bid);
@@ -297,7 +299,7 @@ render()},
 exd(id){EXD=+id;render()},
 async exp(){if(EXB)return;EXB=1;render();try{const url=await elExport(EXD);if(EXP)URL.revokeObjectURL(EXP.url);EXP={url,name:'AURA-'+(curProj().title||'audio').replace(/[^\w-]+/g,'_')+'.wav'}}catch(e){toast('Erro ao criar o ficheiro: '+e.message)}EXB=0;render()},
 bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='aura-copia-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Cópia exportada.')}});
-Object.assign(I,{despeed(v){D().espeed=+v;save();const e=document.getElementById('esl');if(e)e.textContent=(+v).toFixed(2)+'×'},dsoft(v){D().soft=+v;save();if(vg&&P.src==='draft')vset(D())}});
+Object.assign(I,{despeed(v){D().espeed=+v;save();const e=document.getElementById('esl');if(e)e.textContent=(+v).toFixed(2)+'×'},dsoft(v){D().soft=+v;save();if(vg&&P.src==='draft')vset(D())},dpausa(v){D().pausa=+v;save();const e=document.getElementById('psl');if(e)e.textContent=(+v).toFixed(1)+' s'}});
 Object.assign(C,{dvid(v){D().vid=v;save()},imp(v,i,t){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||!Array.isArray(o.projects))throw 0;S={...S,...o};save();render();toast('Cópia importada.')}catch(e){toast('Ficheiro de cópia inválido.')}};r.readAsText(f)}});
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.tagName==='LABEL')return;const a=t.dataset.a;if(a!=='del'&&askDel)askDel='';A[a]&&A[a](t.dataset.id,t.dataset.x,t)});
